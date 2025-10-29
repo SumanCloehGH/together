@@ -1,0 +1,26 @@
+name: This will have all the steps
+on: push
+jobs:
+    my-job:
+        strategy:
+            matrix:
+                os: [windows-latest, ubuntu-latest]
+        runs-on: ${{ matrix.os }}        
+        env: 
+            GREETINGS: "I love you Cloeh"
+        steps:
+            - name: checkout repository
+              uses: actions/checkout@v3
+            - name: get system info (windows)
+              if: runner.os == 'Windows'
+              run: systeminfo
+              shell: pwsh
+            - name: get system info (ubuntu)
+              if: runner.os != 'Windows'
+              run: uname -a
+            - name: greetings to show
+              run: echo $env:GREETINGS
+              shell: pwsh
+            - name: get the branch
+            #   if: runner.os == 'Windows'
+              run: git branch
